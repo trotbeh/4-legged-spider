@@ -42,7 +42,7 @@ around the window, so the glass is flush and nothing sticks out.
 
 ## Build
 
-1. Print `stl/print_plate.stl`. 0.2 mm layers, 3 walls, 20 % infill, no supports.
+1. Print `stl/print_plate.stl`. 0.2 mm layers, 3 walls, 20 % infill. Tree supports on the cover and the bottom shell; the leg brackets need none.
 2. Set the MP1584 to 5.0 V with a meter before anything is plugged in.
 3. Bed the screen on 2 mm foam tape around the window, then wire it as in `wiring.svg`.
 4. Flash `firmware/quadruped/quadruped.ino` with the `esp32_bluepad32` board package. Libraries: ESP32Servo, Adafruit SSD1306, Adafruit GFX.

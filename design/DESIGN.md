@@ -37,8 +37,15 @@ the glass about 1 mm behind the ledge and seals the opening.
 
 - 37 parts on one 220 x 220 mm bed (86.9 cm3, about 108 g PLA)
 - 0.2 mm layers, 3 walls, 20 % infill
-- No supports needed
+- Overhang area is about 45 cm2, all on the cover and the bottom shell. Use tree
+  supports there. The four leg brackets have 0.75 cm2 each and need none
 - The cover prints open side down
+
+## Space inside
+
+The open bay under the cover measures about 36 x 60 x 35 mm. The ESP32, the
+buck converter and the BMS go there. The 2S pack fits standing in the bay, or
+straps under the belly if the wires need the room.
 
 ## Electronics
 
