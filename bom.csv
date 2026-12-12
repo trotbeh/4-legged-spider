@@ -1,0 +1,16 @@
+Part,Qty,Unit price (TL),Total (TL),Type,Vendor,Link,Notes
+MG90S 9g servo (180 deg),8,156.00,1248.00,part,Motorobit,https://www.motorobit.com/tower-pro-mg90s-rc-servo-motor,100+ in stock; Robotistan and Robomer are out
+ESP32 38-pin dev board (Type-C),1,249.60,249.60,part,Motorobit,https://www.motorobit.com/esp32-38-pin-genisletme-karti,10+ in stock; bigger than the ESP32 Lite
+OLED 0.96in 128x64 I2C (SSD1306),1,249.60,249.60,part,Motorobit,https://www.motorobit.com/096-128x64-oled-grafik-lcd-ekran-mavi,100+ in stock; I2C needs 2 signal pins
+MP1584EN 3A step-down buck,1,62.40,62.40,part,Motorobit,https://www.motorobit.com/3a-mini-ayarlanabilir-voltaj-dusurucu-regulator-ka,7.4 V to 5.0 V
+18650 Li-ion cell 2600 mAh,2,218.40,436.80,part,Motorobit,https://www.motorobit.com/37v-2600mah-18650-li-ion-sarjli-pil-bassiz,2S pack = 7.4 V; 1500 mAh cell is 74.88
+2S 7.4V 6A BMS protection board,1,81.12,81.12,part,Motorobit,https://www.motorobit.com/2s-74v-6a-lipo-lion-18650-bms-batarya-koruyucu-balans-devresi,100+ in stock
+Electrolytic cap 680 uF 16 V,1,2.50,2.50,part,Motorobit,https://www.motorobit.com/680uf-16v-elektrolitik-kondansator-8x12mm,solder across 5 V rail
+KCD1 rocker switch 3-pin,1,6.86,6.86,part,Motorobit,https://www.motorobit.com/kcd1-3-pin-kisa-on-off-anahtar-siyah,10000+ in stock
+Jumper wires M-F 20 cm (40 pcs),1,49.92,49.92,part,Motorobit,https://www.motorobit.com/40pin-20cm-male-female-jumper-cable,100+ in stock
+USB Type-C data cable 1 m,1,49.92,49.92,part,Motorobit,https://www.motorobit.com/type-c-to-usb-fast-charging-and-data-cable-black-1-meter,must carry data
+M1.7 x 8 self-tapping screw,60,1.50,90.00,part,Local store,,model needs about 60; hardware shop
+22 AWG wire red + black 1 m,1,40.00,40.00,part,Local store,,hardware shop
+Heat shrink tube assorted,1,40.00,40.00,part,Local store,,hardware shop
+Shipping - Motorobit,1,70.00,70.00,shipping,Motorobit,,price is an estimate
+TOTAL,,,2676.72,,,,including shipping
