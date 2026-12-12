@@ -26,6 +26,13 @@ The bezel is 26 x 16 mm inside a 30.4 x 30.4 mm pocket and stands 1.2 mm above
 the shell. The screen module sits inside the shell and presses against the
 1 mm ledge around the window, so the glass is flush and nothing sticks out.
 
+## Screen mounting
+
+The inside of the cover is curved: it drops about 1.6 mm from the window rim to
+the corner of the module. A flat board would rock on that face, so the module is
+bedded on 2 mm foam tape around the window. The tape takes up the curve, holds
+the glass about 1 mm behind the ledge and seals the opening.
+
 ## Print
 
 - 37 parts on one 220 x 220 mm bed (86.9 cm3, about 108 g PLA)

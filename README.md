@@ -44,7 +44,7 @@ around the window, so the glass is flush and nothing sticks out.
 
 1. Print `stl/print_plate.stl`. 0.2 mm layers, 3 walls, 20 % infill, no supports.
 2. Set the MP1584 to 5.0 V with a meter before anything is plugged in.
-3. Wire it as in `wiring.svg`.
+3. Bed the screen on 2 mm foam tape around the window, then wire it as in `wiring.svg`.
 4. Flash `firmware/quadruped/quadruped.ino` with the `esp32_bluepad32` board package. Libraries: ESP32Servo, Adafruit SSD1306, Adafruit GFX.
 5. Hold PS and Create on the controller until the light bar flashes. The robot finds it.
 6. Trim each servo with `HIP_TRIM` and `KNEE_TRIM` until the robot stands level.
