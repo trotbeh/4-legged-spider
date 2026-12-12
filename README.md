@@ -34,8 +34,8 @@ around the window, so the glass is flush and nothing sticks out.
 | | |
 |---|---|
 | Size | 142 x 99 x 74 mm, legs out |
-| Printed parts | 37 on one 220 x 220 mm bed |
-| Plastic | 87 cm3, about 108 g PLA |
+| Printed parts | 38 on one 220 x 220 mm bed |
+| Plastic | 108 cm3, about 134 g PLA |
 | Servos | 8 x MG90S, 2.2 kg.cm |
 | Power | 2S 18650, 7.4 V, 6 A BMS, MP1584 to 5.0 V |
 | Control | PS5 DualSense over Bluetooth, ESP32 |
@@ -54,6 +54,7 @@ around the window, so the glass is flush and nothing sticks out.
 | Path | What |
 |---|---|
 | `stl/print_plate.stl` | every printed part in one file |
+| `stl/5xbatterytray.stl` | battery tray for the 2S pack, straps under the belly |
 | `stl/v4_02_cover.stl` | the cover alone |
 | `bom.csv` | bill of materials with links |
 | `wiring.svg` | wiring diagram |
