@@ -41,7 +41,7 @@ const int ANGLE_MAX = 165;
 const int SWING_MS = 90;   // one move of a lifted leg
 const int PUSH_MS  = 130;  // one move on the ground
 const int LIFT     = 22;   // knee offset when the leg is up
-const int REACH    = 12;   // hip offset front and back
+const int REACH    = 20;   // hip offset front and back
 
 const int DEADZONE = 70;   // stick centre dead zone
 const int STEP_GAP = 380;  // ms between two gait steps
@@ -85,38 +85,63 @@ void standPose() {
 
 // ---------------------------------------------------------------- gait
 
-// Diagonal crawl: one leg swings, then it pulls the body.
-const int ORDER[4] = {0, 3, 1, 2};
+// Crawl: two feet of one side step through the air, one after the other, while
+// the body stands still. Then all four feet stay down and push the body
+// together. The same for the other side. Three feet are always on the ground.
+
+int hipNow[4] = {0, 0, 0, 0};   // hip offset of each leg now: + = ahead
+
+// one foot goes through the air to a new place, the other three stand still
+void swingLeg(int i, int to) {
+  setLeg(i, hipNow[i], -LIFT);  delay(SWING_MS);
+  setLeg(i, to, -LIFT);         delay(SWING_MS);
+  setLeg(i, to, 0);             delay(SWING_MS);
+  hipNow[i] = to;
+}
+
+// all four feet stay on the ground and move against the way of the body
+void pushBody(const int way[4]) {
+  const int n = PUSH_MS / 10;
+  for (int k = 1; k <= n; k++) {
+    for (int i = 0; i < 4; i++) setLeg(i, hipNow[i] - way[i] * REACH * k / n, 0);
+    delay(10);
+  }
+  for (int i = 0; i < 4; i++) hipNow[i] -= way[i] * REACH;
+}
+
+// way: 1 = this leg walks forward, -1 = it walks back
+void stepLegs(const int way[4]) {
+  for (int side = 0; side < 2; side++) {       // 0 = left legs, 1 = right legs
+    int front = side, rear = side + 2;
+    int first = way[side] > 0 ? rear : front;  // the trailing foot steps first
+    int second = way[side] > 0 ? front : rear;
+    swingLeg(first, way[first] * REACH);
+    swingLeg(second, way[second] * REACH);
+    pushBody(way);
+  }
+}
 
 void stepForward() {
-  for (int n = 0; n < 4; n++) {
-    int i = ORDER[n];
-    setLeg(i, REACH, -LIFT);  delay(SWING_MS);
-    setLeg(i, REACH, 0);      delay(SWING_MS);
-    setLeg(i, -REACH, 0);     delay(PUSH_MS);
-    setLeg(i, 0, 0);          delay(SWING_MS);
-  }
+  const int way[4] = {1, 1, 1, 1};
+  stepLegs(way);
 }
 
 void stepBack() {
-  for (int n = 0; n < 4; n++) {
-    int i = ORDER[n];
-    setLeg(i, -REACH, -LIFT); delay(SWING_MS);
-    setLeg(i, -REACH, 0);     delay(SWING_MS);
-    setLeg(i, REACH, 0);      delay(PUSH_MS);
-    setLeg(i, 0, 0);          delay(SWING_MS);
-  }
+  const int way[4] = {-1, -1, -1, -1};
+  stepLegs(way);
 }
 
-// Left turn: front legs reach left, rear legs reach right.
+// dir 1 = left: the right legs walk forward, the left legs back. -1 = right.
 void stepTurn(int dir) {
+  const int way[4] = {-dir, dir, -dir, dir};
+  stepLegs(way);
+}
+
+// after walking: put the feet back under the stand pose, one after the other
+void settle() {
+  const int order[4] = {2, 0, 3, 1};
   for (int n = 0; n < 4; n++) {
-    int i = ORDER[n];
-    int a = (i < 2 ? REACH : -REACH) * dir;
-    setLeg(i, a, -LIFT);  delay(SWING_MS);
-    setLeg(i, a, 0);      delay(SWING_MS);
-    setLeg(i, -a, 0);     delay(PUSH_MS);
-    setLeg(i, 0, 0);      delay(SWING_MS);
+    if (hipNow[order[n]] != 0) swingLeg(order[n], 0);
   }
 }
 
@@ -179,6 +204,7 @@ void setup() {
 // ---------------------------------------------------------------- loop
 
 unsigned long lastStep = 0;
+unsigned long lastMove = 0;
 
 void loop() {
   BP32.update();
@@ -205,10 +231,14 @@ void loop() {
     else if (back)    stepBack();
     else if (left)    stepTurn(1);
     else if (right)   stepTurn(-1);
+    lastMove = millis();
     drawFace();
   }
 
-  if (!moving) look = 0;
+  if (!moving) {
+    look = 0;
+    if (millis() - lastMove > 200) settle();
+  }
 
   // blink and redraw
   if (millis() - blinkAt > 2600) {

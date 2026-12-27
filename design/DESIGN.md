@@ -63,9 +63,10 @@ Screen: SDA 21, SCL 22.
 
 ## Gait
 
-A diagonal crawl. One leg lifts and reaches, then pulls the body. The legs
-move in the order front left, rear right, front right, rear left, so the
-robot always has three feet down.
+A crawl. The two left feet step through the air one after the other, rear
+first, while the body stands still. Then all four feet stay down and push the
+body ahead together. The right side does the same. The robot always has three
+feet down. To turn, the legs of one side walk forward and the others back.
 
 ## Files
 
